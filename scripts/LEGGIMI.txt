@@ -1,0 +1,24 @@
+Esempi di script per la schermata "Script" del dispositivo.
+
+- demo.txt         = lo stesso esempio che il dispositivo mostra da solo
+                     quando non hai ancora caricato nulla di tuo.
+- esempio_gps.txt  = un esempio più semplice, con satelliti e velocità,
+                     buono come punto di partenza per farne uno tuo.
+
+Puoi aprire questi file con un qualsiasi editor di testo (Blocco Note va
+bene) e modificarli come vuoi: cambia i numeri, le scritte tra virgolette,
+aggiungi altre righe copiando lo stile di quelle che ci sono già.
+
+Cosa può fare uno script, in breve:
+- disegnare scritte, rettangoli, linee, cerchi
+- leggere: temperatura del chip, batteria, satelliti GPS, velocità, tempo
+  acceso
+NON può: cambiare impostazioni, cancellare percorsi, toccare WiFi/Bluetooth
+o modificare qualunque altra cosa sul dispositivo. È chiuso apposta in
+questo piccolo recinto, per non poter rompere nulla.
+
+Come si carica sul dispositivo: per ora solo via Bluetooth con un
+procedimento tecnico - vedi SCRIPTING.md nella cartella principale del
+progetto, sezione "Loading a script over BLE". Non è ancora una cosa
+semplice da fare da telefono: quello è il prossimo passo se vuoi che lo
+costruisca.

@@ -1,0 +1,15 @@
+var sats = gps_sats();
+var vel = speed_kmh();
+
+text(2, 20, "Il mio script");
+
+if (gps_valid()) {
+    setcolor(70, 200, 130);
+    text(2, 40, "GPS: OK");
+} else {
+    setcolor(220, 90, 90);
+    text(2, 40, "GPS: cerco...");
+}
+
+text(2, 55, "Satelliti: " + str(sats));
+text(2, 68, "Velocita: " + str(vel) + " km/h");

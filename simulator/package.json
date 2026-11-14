@@ -1,0 +1,15 @@
+{
+  "name": "trailsense-display-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/package.mjs",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "16.2.12",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  }
+}

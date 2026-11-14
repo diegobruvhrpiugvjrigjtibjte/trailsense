@@ -1,0 +1,17 @@
+.pio/
+.vscode/
+*.bin
+*.elf
+# Android
+remote-app/local.properties
+remote-app/.gradle/
+remote-app/.kotlin/
+remote-app/build/
+remote-app/app/build/
+# Simulator
+simulator/node_modules/
+simulator/.next/
+simulator/dist/
+# OS
+.DS_Store
+Thumbs.db

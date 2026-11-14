@@ -1,0 +1,70 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TrailSense Display Simulator</title><style>:root{color-scheme:dark;--cyan:#23d7e6;--ink:#071019;--panel:#0d1c28}
+*{box-sizing:border-box}
+body{margin:0;background:
+radial-gradient(circle at 15% 20%,#173342 0,transparent 28%),
+linear-gradient(135deg,#05090d,#0a151d 58%,#071019);color:#e8f5f7;
+font-family:ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;
+background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);
+background-size:40px 40px}
+main{width:min(1120px,94vw);min-height:100vh;margin:auto;display:grid;
+grid-template-columns:minmax(300px,1fr) minmax(380px,520px);gap:6vw;align-items:center;padding:50px 0}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.22em;margin:0 0 16px}
+h1{font:700 clamp(38px,6vw,76px)/.96 system-ui,sans-serif;letter-spacing:-.055em;margin:0 0 24px;max-width:700px}
+.intro>p:not(.eyebrow){color:#9bb2bc;line-height:1.7;max-width:620px}
+.screen-list{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}
+.screen-list button,.size-toggle{border:1px solid #284452;background:#0a1821;color:#99b3be;border-radius:3px;
+padding:9px 12px;font:11px inherit;cursor:pointer}
+.screen-list button:hover,.screen-list button.active,.size-toggle:hover{color:#061116;background:var(--cyan);border-color:var(--cyan)}
+.size-toggle{margin:0 0 24px;border-color:var(--cyan);color:var(--cyan)}
+aside{border-left:3px solid #ffc857;background:#0b1821;padding:15px 18px;color:#9fb4bd;font-size:12px;line-height:1.6}
+aside b{color:#ffc857}
+.device-wrap{display:grid;place-items:center;perspective:900px}
+.device{position:relative;padding:2mm;background:#080a0b;border:1px solid #475159;border-radius:1.6mm;
+box-shadow:0 25px 60px #000b,inset 0 1px 1px #ffffff30}
+.screen-bezel{padding:0;background:#030506;border:1px solid #53616a;overflow:hidden}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
+background:#071019}
+.actual .screen-bezel,.actual canvas{width:10.9mm;height:21.8mm}
+.zoom .screen-bezel,.zoom canvas{width:320px;height:640px}
+.zoom{padding:8px}
+.actual .controls{display:none}
+.controls{height:118px;position:relative;margin-top:20px}
+.controls button{position:absolute;width:58px;height:38px;border:1px solid #48535a;border-radius:10px;
+background:linear-gradient(#252d32,#101519);color:#d8e3e7;font:700 13px inherit;cursor:pointer;
+box-shadow:0 5px 0 #050708,0 7px 10px #000}
+.controls button:active{transform:translateY(4px);box-shadow:0 1px 0 #050708}
+.up{left:132px;top:0}.down{left:132px;top:76px}.left{left:60px;top:38px}.right{right:60px;top:38px}
+.controls .ok{left:132px;top:38px;border-radius:50%;height:42px;color:var(--cyan)}
+.hint{font-size:10px;color:#6f8791;text-align:center;max-width:360px;line-height:1.5;margin-top:22px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding-top:40px}.intro{text-align:center}.intro>p:not(.eyebrow){margin-inline:auto}.screen-list{justify-content:center}aside{text-align:left}}
+@media(max-width:430px){.zoom .screen-bezel,.zoom canvas{width:240px;height:480px}.zoom{width:256px}.left{left:22px}.right{right:22px}.up,.down,.controls .ok{left:91px}}
+</style></head><body><main><section class="intro"><p class="eyebrow">TRAILSENSE · UI LAB</p><h1>Il display, prima dell'hardware.</h1><p>Simulazione interattiva del pannello IPS ST7735S da 80×160 pixel. Ogni quadratino visibile corrisponde a un pixel fisico.</p><div class="screen-list"><button class="active">Home</button><button>Registrazione</button><button>Mappa percorso</button><button>Ritorno</button><button>Ambiente</button><button>Pressione</button><button>Sensori</button><button>Wi-Fi</button><button>Diagnostica</button><button>Tastiera</button></div><button class="size-toggle">INGRANDISCI 4×</button><aside><b>Traccia GPS</b><br>La linea irregolare unisce i campioni registrati durante il movimento.</aside></section><section class="device-wrap"><div class="device actual"><div class="screen-bezel"><canvas width="80" height="160"></canvas></div><div class="controls"><button class="up">▲</button><button class="left">◀</button><button class="ok">OK</button><button class="right">▶</button><button class="down">▼</button></div></div><p class="hint">Area attiva circa 10,9 × 21,8 mm: dimensione fisica del pannello da 0,96″.</p></section></main><script>const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const W=80,H=160,C={bg:"#0a0c10",panel:"#181c24",line:"#383f4e",text:"#ecf0f6",muted:"#96a0b0",cyan:"#00beff",green:"#3cd678",amber:"#ffb020",red:"#ff5248",blue:"#7ea0ff"};
+let screen="home", selected=0, zoom=false;
+const names=["home","record","map","return","environment","pressure","sensors","wifi","diagnostics","keyboard"];
+const menu=["Pressione","Ambiente","Posizione","Sensori","Registra","Percorsi","Ritorno","Velocita","Wi-Fi","Impostaz.","Calibrazione","Diagnostica"];
+const track=[[7,126],[12,117],[16,108],[14,98],[22,91],[31,93],[35,82],[43,76],[39,66],[47,58],[58,55],[65,44],[62,35],[70,29]];
+ctx.imageSmoothingEnabled=false;
+function txt(s,x,y,c=C.text,size=6,align="left"){
+  ctx.fillStyle=c;ctx.font=`${size}px monospace`;ctx.textBaseline="top";ctx.textAlign=align;ctx.fillText(s,x,y);
+}
+function status(rec=false){ctx.fillStyle="#091720";ctx.fillRect(0,0,W,13);txt("GPS",2,3,C.green,5);txt("7",16,3,"#fff",5);if(rec){ctx.fillStyle=C.red;ctx.fillRect(24,4,4,4)}txt("14:35",40,3,C.text,5,"center");txt("W",66,3,C.cyan,5);ctx.strokeStyle=C.muted;ctx.strokeRect(72,3,6,6);ctx.fillStyle=C.cyan;ctx.fillRect(0,12,W,1)}
+function title(s,c=C.cyan){txt(s,3,16,c,7);ctx.fillStyle=C.line;ctx.fillRect(2,26,76,1)}
+function line(points,c,w=1){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke()}
+function base(){ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H)}
+function home(){status();let first=Math.min(Math.max(selected-2,0),8);for(let i=0;i<4;i++){let n=first+i,y=15+i*35,a=n===selected;ctx.fillStyle=a?"#173648":C.panel;ctx.fillRect(2,y,73,32);ctx.fillStyle=[C.cyan,C.amber,C.green,"#00dcbe",C.red,C.blue,C.cyan,C.green,C.blue,"#00dcbe",C.amber,C.green][n];ctx.fillRect(2,y,3,32);txt(menu[n],8,y+6,a?"#fff":C.text,6);if(a)txt(">",70,y+10,C.cyan,7,"center")}ctx.fillStyle=C.line;ctx.fillRect(77,15,1,140)}
+function map(mode){status(mode==="record");title(mode==="return"?"RITORNO":mode==="record"?"REGISTRA":"PERCORSO",mode==="record"?C.red:C.cyan);ctx.fillStyle="#09151d";ctx.fillRect(3,29,74,112);for(let x=8;x<78;x+=10){ctx.fillStyle="#102531";ctx.fillRect(x,29,1,112)}for(let y=39;y<141;y+=10){ctx.fillStyle="#102531";ctx.fillRect(3,y,74,1)}line(track,mode==="record"?C.red:C.cyan,2);track.forEach((p,i)=>{if(i%3===0){ctx.fillStyle="#fff";ctx.fillRect(p[0]-1,p[1]-1,2,2)}});txt(mode==="return"?"280 m":mode==="record"?"00:18 24 pt":"1.24 km",40,147,C.text,6,"center")}
+function record(){status(true);title("REGISTRA",C.red);txt("IN CORSO",40,33,C.red,7,"center");txt("00:18:42",40,48,"#fff",11,"center");[["DISTANZA","1.24 km"],["PUNTI","384"],["SALITA","86 m"],["VELOCITA","4.7 km/h"]].forEach((r,i)=>{txt(r[0],5,72+i*16,C.muted,5);txt(r[1],75,70+i*16,C.text,7,"right")});txt("OK pausa  > mappa",40,148,C.muted,5,"center")}
+function environment(){status();title("AMBIENTE",C.amber);txt("22.8",39,34,C.amber,17,"center");txt("C",67,42,C.muted,7);txt("UMIDITA",5,62,C.muted,5);txt("46.2 %",75,60,C.cyan,7,"right");txt("PRESSIONE",5,76,C.muted,5);txt("1008.4",75,74,C.green,7,"right");ctx.strokeStyle=C.line;ctx.strokeRect(4,91,72,43);line([[6,125],[15,119],[23,121],[31,110],[39,106],[47,111],[56,100],[65,96],[74,99]],C.amber);txt("min 21.2 max 23.1",40,141,C.muted,5,"center")}
+function pressure(){status();title("PRESSIONE");txt("P / QUOTA",4,32,C.muted,5);ctx.strokeStyle=C.line;ctx.strokeRect(4,40,72,79);line([[9,48],[18,57],[29,69],[40,82],[53,96],[68,111]],C.cyan);txt("r = -0.997",40,125,C.green,6,"center");txt("-0.119 hPa/m",40,138,C.text,6,"center")}
+function rows(label,data,color=C.green){status();title(label,color);data.forEach((r,i)=>{txt(r[0],4,32+i*16,C.muted,5);txt(r[1],76,31+i*16,r[2]||C.text,6,"right");ctx.fillStyle=C.line;ctx.fillRect(3,43+i*16,74,1)})}
+function keyboard(){status();title("NOME TRACCIA");ctx.fillStyle=C.panel;ctx.fillRect(3,30,74,15);txt("Monte_01",6,34,"#fff",6);["ABCDEF","GHIJKL","MNOPQR","STUVWX","YZ0123"].forEach((r,y)=>[...r].forEach((k,x)=>{ctx.fillStyle=x+y===0?C.cyan:C.panel;ctx.fillRect(2+x*13,52+y*18,11,15);txt(k,7+x*13,56+y*18,x+y===0?C.bg:C.text,6,"center")}));txt("OK lungo: salva",40,148,C.muted,5,"center")}
+function render(){base();if(screen==="home")home();else if(screen==="record")record();else if(screen==="map"||screen==="return")map(screen);else if(screen==="environment")environment();else if(screen==="pressure")pressure();else if(screen==="sensors")rows("SENSORI",[["BME280","OK 0x76",C.green],["MPU6050","OK 0x68",C.green],["GPS","7 SAT",C.green],["ACC","0.01 0.03 1.00"],["GYRO","0.2 -0.1 0.0"],["ROLL","-1.7 deg",C.cyan],["PITCH","0.6 deg",C.cyan]],"#00dcbe");else if(screen==="wifi")rows("WI-FI",[["STATO","CONNESSO",C.green],["SSID","TrailNet"],["SEGNALE","-54 dBm",C.cyan],["IP","192.168.1.42"],["NTP","14:35:22",C.green]],C.blue);else if(screen==="diagnostics")rows("DIAGNOSTICA",[["PSRAM","8.0 MB OK",C.green],["FLASH","16 MB OK",C.green],["LITTLEFS","14.2 MB",C.green],["BME280","0x76 OK",C.green],["MPU6050","0x68 OK",C.green],["GPS","UART1 OK",C.green]],C.green);else keyboard();document.querySelectorAll(".screen-list button").forEach((b,i)=>b.classList.toggle("active",names[i]===screen))}
+function press(key){if(screen==="home"){if(key==="up")selected=(selected+11)%12;if(key==="down")selected=(selected+1)%12;if(key==="ok"||key==="right"){screen=({0:"pressure",1:"environment",3:"sensors",4:"record",5:"map",6:"return",8:"wifi",11:"diagnostics"})[selected]||"map"}}else{if(key==="left")screen="home";if(key==="right"||key==="down")screen=names[(names.indexOf(screen)+1)%names.length];if(key==="up")screen=names[(names.indexOf(screen)+9)%names.length];if(key==="ok"&&screen==="record")screen="map"}render()}
+document.querySelectorAll(".screen-list button").forEach((b,i)=>b.onclick=()=>{screen=names[i];render()});
+document.querySelectorAll(".controls button").forEach(b=>b.onclick=()=>press(["up","left","ok","right","down"].find(k=>b.classList.contains(k))||"ok"));
+document.querySelector(".size-toggle").onclick=()=>{zoom=!zoom;document.querySelector(".device").className=`device ${zoom?"zoom":"actual"}`;document.querySelector(".size-toggle").textContent=zoom?"DIMENSIONE REALE 0,96″":"INGRANDISCI 4×";document.querySelector(".hint").textContent=zoom?"Ingrandimento intero 4× senza interpolazione: ogni pixel resta netto.":"Area attiva circa 10,9 × 21,8 mm: dimensione fisica del pannello da 0,96″."};
+render();
+</script></body></html>

@@ -1,0 +1,20 @@
+# TrailSense partition table - ESP32-S3 N16R8 (16 MB / 0x1000000 flash)
+#
+# Layout rationale:
+#   - Two 4 MB OTA app slots: the firmware with LovyanGFX + WiFi + LittleFS
+#     links to roughly 1.2-1.6 MB, so 4 MB leaves generous headroom for growth
+#     while still keeping most of the flash for user data.
+#   - 64 KB coredump partition so a panic can be recovered post-mortem
+#     (esp_coredump) instead of being lost on reboot.
+#   - The remaining 7.875 MB is LittleFS: tracks, experiments, settings, logs.
+#
+# Offsets must be 64 KB (0x10000) aligned for app partitions.
+# Sum check: 0x820000 + 0x7E0000 = 0x1000000 = 16 MB exactly.
+#
+# Name,     Type, SubType,  Offset,    Size,      Flags
+nvs,        data, nvs,      0x9000,    0x5000,
+otadata,    data, ota,      0xE000,    0x2000,
+app0,       app,  ota_0,    0x10000,   0x400000,
+app1,       app,  ota_1,    0x410000,  0x400000,
+coredump,   data, coredump, 0x810000,  0x10000,
+littlefs,   data, spiffs,   0x820000,  0x7E0000,

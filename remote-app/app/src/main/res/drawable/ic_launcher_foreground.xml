@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Compass needle, standing in for "remote direction control". -->
+    <path
+        android:fillColor="#7FD7A8"
+        android:pathData="M54,24 L64,58 L54,50 L44,58 Z" />
+    <path
+        android:fillColor="#3E6B52"
+        android:pathData="M54,84 L44,50 L54,58 L64,50 Z" />
+    <path
+        android:fillColor="#7FD7A8"
+        android:pathData="M54,40 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+</vector>

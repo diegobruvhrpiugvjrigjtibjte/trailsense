@@ -1,0 +1,9 @@
+var t = chip_temp();
+var b = battery_pct();
+text(2, 18, "Script demo");
+setcolor(140, 140, 150);
+text(2, 32, "Chip: " + str(t) + " C");
+text(2, 44, "Batt: " + str(b) + " %");
+setcolor(70, 200, 130);
+rect(2, 58, 76, 22);
+text(6, 65, "OK se vedi questo");
