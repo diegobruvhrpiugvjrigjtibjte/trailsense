@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/ESP32--S3-PlatformIO-orange)](docs/en/03-build-and-flash.md)
 
-[Website](https://trailsense-esp32.pages.dev) · [Display simulator](https://trailsense-esp32.pages.dev/simulator/) · [Documentation](docs/README.md) · **English** · [Italiano](README.it.md)
+[Website](https://trailsense.vaultsemplice.com) · [Display simulator](https://trailsense.vaultsemplice.com/simulator/) · [Documentation](docs/README.md) · **English** · [Italiano](README.it.md)
 
 <img src="docs/images/trail-map.webp" alt="TrailSense display simulator, track screen" width="760">
 

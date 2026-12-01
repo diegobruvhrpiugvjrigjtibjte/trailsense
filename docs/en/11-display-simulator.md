@@ -6,7 +6,7 @@ The simulator reproduces the 80×160 ST7735S panel in a browser: every visible
 square is one physical pixel. It was used to design the screens before the
 hardware existed.
 
-**Try it online:** [trailsense-esp32.pages.dev/simulator](https://trailsense-esp32.pages.dev/simulator/)
+**Try it online:** [trailsense.vaultsemplice.com/simulator](https://trailsense.vaultsemplice.com/simulator/)
 
 ![Simulator, track screen](../images/trail-map.webp)
 

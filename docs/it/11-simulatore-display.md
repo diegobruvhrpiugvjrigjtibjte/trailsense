@@ -5,7 +5,7 @@
 Il simulatore riproduce il pannello ST7735S 80×160 nel browser: ogni quadratino
 è un pixel fisico. È servito a progettare le schermate prima dell'hardware.
 
-**Provalo online:** [trailsense-esp32.pages.dev/simulator](https://trailsense-esp32.pages.dev/simulator/)
+**Provalo online:** [trailsense.vaultsemplice.com/simulator](https://trailsense.vaultsemplice.com/simulator/)
 
 ![Simulatore, schermata percorso](../images/trail-map.webp)
 

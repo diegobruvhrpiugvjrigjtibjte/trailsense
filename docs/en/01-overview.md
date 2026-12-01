@@ -88,4 +88,4 @@ docs/                 This documentation, in English and Italian
 
 - Building one? Start with [Hardware and wiring](02-hardware-and-wiring.md).
 - Already wired? Go to [Build and flash](03-build-and-flash.md).
-- Just curious? Open the [display simulator](https://trailsense-esp32.pages.dev/simulator/).
+- Just curious? Open the [display simulator](https://trailsense.vaultsemplice.com/simulator/).

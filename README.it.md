@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/diegobruvhrpiugvjrigjtibjte/trailsense)](https://github.com/diegobruvhrpiugvjrigjtibjte/trailsense/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[Sito](https://trailsense-esp32.pages.dev) · [Simulatore del display](https://trailsense-esp32.pages.dev/simulator/) · [Documentazione](docs/README.md) · [English](README.md) · **Italiano**
+[Sito](https://trailsense.vaultsemplice.com) · [Simulatore del display](https://trailsense.vaultsemplice.com/simulator/) · [Documentazione](docs/README.md) · [English](README.md) · **Italiano**
 
 <img src="docs/images/trail-map.webp" alt="Simulatore del display di TrailSense, schermata percorso" width="760">
 

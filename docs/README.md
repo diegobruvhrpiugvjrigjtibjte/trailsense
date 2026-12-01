@@ -18,5 +18,5 @@ its translation at the top.
 | 11 | [Display simulator](en/11-display-simulator.md) | [Simulatore del display](it/11-simulatore-display.md) | Browser simulator of the 80×160 panel |
 | 12 | [Troubleshooting, FAQ and safety](en/12-troubleshooting-faq.md) | [Problemi, FAQ e sicurezza](it/12-problemi-faq.md) | Symptoms and fixes, questions, safety notice |
 
-Website: [trailsense-esp32.pages.dev](https://trailsense-esp32.pages.dev) ·
+Website: [trailsense.vaultsemplice.com](https://trailsense.vaultsemplice.com) ·
 Repository: [README](../README.md) · [README italiano](../README.it.md)

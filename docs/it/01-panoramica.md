@@ -86,4 +86,4 @@ docs/                 questa documentazione, in inglese e italiano
 
 - Vuoi costruirlo? Parti da [Hardware e collegamenti](02-hardware-e-collegamenti.md).
 - Già cablato? Vai a [Compilare e caricare](03-compilare-e-caricare.md).
-- Solo curiosità? Apri il [simulatore del display](https://trailsense-esp32.pages.dev/simulator/).
+- Solo curiosità? Apri il [simulatore del display](https://trailsense.vaultsemplice.com/simulator/).
